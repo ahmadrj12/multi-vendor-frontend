@@ -1,0 +1,576 @@
+@import "tailwindcss";
+
+@theme {
+  /* Dark Theme - Premium Dark Mode */
+  --color-aura-bg-dark: #050505;
+  --color-aura-surface-dark: #0f0f0f;
+  --color-aura-surface-elevated-dark: #1a1a1a;
+  --color-aura-surface-hover-dark: #222222;
+  --color-aura-text-dark: #ffffff;
+  --color-aura-text-dim-dark: #a0a0a0;
+  --color-aura-text-muted-dark: #6b6b6b;
+  --color-aura-border-dark: rgba(255, 255, 255, 0.08);
+  --color-aura-border-light-dark: rgba(255, 255, 255, 0.15);
+  --color-aura-glow-dark: rgba(212, 175, 55, 0.15);
+  
+  /* Light Theme - Premium Light Mode */
+  --color-aura-bg-light: #f8f6f2;
+  --color-aura-surface-light: #ffffff;
+  --color-aura-surface-elevated-light: #faf8f4;
+  --color-aura-surface-hover-light: #f5f2eb;
+  --color-aura-text-light: #1a1a1a;
+  --color-aura-text-dim-light: #5c5c5c;
+  --color-aura-text-muted-light: #999999;
+  --color-aura-border-light: rgba(0, 0, 0, 0.06);
+  --color-aura-border-light-light: rgba(0, 0, 0, 0.12);
+  --color-aura-glow-light: rgba(212, 175, 55, 0.08);
+  
+  /* Common Colors */
+  --color-aura-accent: #d4af37;
+  --color-aura-accent-dark: #b8942e;
+  --color-aura-accent-light: #e6c55c;
+  --color-aura-accent-glow: rgba(212, 175, 55, 0.3);
+  
+  --font-playfair: 'Playfair Display', serif;
+  --font-outfit: 'Outfit', sans-serif;
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  html, body {
+    height: 100%;
+  }
+  
+  body {
+    font-family: var(--font-outfit);
+    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+                color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Dark Theme Base */
+  body.dark {
+    background-color: var(--color-aura-bg-dark);
+    color: var(--color-aura-text-dark);
+  }
+  
+  body.dark .bg-aura-surface-dark {
+    background-color: var(--color-aura-surface-dark);
+  }
+  
+  body.dark .bg-aura-surface-elevated {
+    background-color: var(--color-aura-surface-elevated-dark);
+  }
+  
+  body.dark .border-aura-border {
+    border-color: var(--color-aura-border-dark);
+  }
+  
+  body.dark .text-aura-dim {
+    color: var(--color-aura-text-dim-dark);
+  }
+  
+  /* Light Theme Base */
+  body.light {
+    background-color: var(--color-aura-bg-light);
+    color: var(--color-aura-text-light);
+  }
+  
+  body.light .bg-aura-surface-dark {
+    background-color: var(--color-aura-surface-light);
+  }
+  
+  body.light .bg-aura-surface-elevated {
+    background-color: var(--color-aura-surface-elevated-light);
+  }
+  
+  body.light .border-aura-border {
+    border-color: var(--color-aura-border-light);
+  }
+  
+  body.light .text-aura-dim {
+    color: var(--color-aura-text-dim-light);
+  }
+  
+  main {
+    flex: 1;
+  }
+  
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  body.dark ::-webkit-scrollbar-track {
+    background: var(--color-aura-surface-dark);
+  }
+  
+  body.light ::-webkit-scrollbar-track {
+    background: var(--color-aura-surface-elevated-light);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-aura-accent);
+    border-radius: 10px;
+    transition: background 0.3s;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-aura-accent-light);
+  }
+  
+  /* Selection Color */
+  ::selection {
+    background: var(--color-aura-accent);
+    color: #050505;
+  }
+}
+
+@layer components {
+  /* Premium Button Styles */
+  .btn-aura {
+    @apply px-8 py-4 border-2 border-aura-accent bg-transparent font-semibold uppercase tracking-[3px] text-xs transition-all duration-300 cursor-pointer relative z-10 overflow-hidden inline-block rounded-sm;
+  }
+  
+  .btn-aura::before {
+    content: '';
+    @apply absolute top-0 left-0 w-0 h-full bg-aura-accent transition-all duration-500 ease-out -z-10;
+  }
+  
+  .btn-aura:hover::before {
+    @apply w-full;
+  }
+  
+  body.dark .btn-aura:hover {
+    @apply text-black;
+  }
+  
+  body.light .btn-aura:hover {
+    @apply text-white;
+  }
+  
+  .btn-aura:active {
+    transform: scale(0.97);
+  }
+  
+  /* Premium Card Styles */
+  .product-card {
+    @apply transition-all duration-500 cursor-pointer relative overflow-hidden;
+  }
+  
+  body.dark .product-card {
+    background: linear-gradient(135deg, var(--color-aura-surface-dark) 0%, var(--color-aura-surface-elevated-dark) 100%);
+    border: 1px solid var(--color-aura-border-dark);
+  }
+  
+  body.light .product-card {
+    background: linear-gradient(135deg, var(--color-aura-surface-light) 0%, var(--color-aura-surface-elevated-light) 100%);
+    border: 1px solid var(--color-aura-border-light);
+  }
+  
+  .product-card::before {
+    content: '';
+    @apply absolute inset-0 opacity-0 transition-opacity duration-500 pointer-events-none;
+  }
+  
+  body.dark .product-card::before {
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--color-aura-glow-dark) 0%, transparent 100%);
+  }
+  
+  body.light .product-card::before {
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), var(--color-aura-glow-light) 0%, transparent 100%);
+  }
+  
+  .product-card:hover::before {
+    @apply opacity-100;
+  }
+  
+  .product-card:hover {
+    @apply transform -translate-y-2;
+  }
+  
+  body.dark .product-card:hover {
+    border-color: var(--color-aura-accent);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--color-aura-accent-glow);
+  }
+  
+  body.light .product-card:hover {
+    border-color: var(--color-aura-accent);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15), 0 0 0 1px var(--color-aura-accent-glow);
+  }
+  
+  /* Navigation Links */
+  .nav-link {
+    @apply relative transition-all duration-300 text-xs tracking-[2px] uppercase font-medium;
+  }
+  
+  body.dark .nav-link {
+    color: var(--color-aura-text-dim-dark);
+  }
+  
+  body.light .nav-link {
+    color: var(--color-aura-text-dim-light);
+  }
+  
+  .nav-link:hover {
+    @apply text-aura-accent;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-[-5px] left-0 w-0 h-0.5 bg-aura-accent transition-all duration-300 ease-out;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  /* Theme Toggle Button */
+  .theme-toggle {
+    @apply px-5 py-2 border-2 border-aura-accent rounded-full text-xs uppercase tracking-[2px] font-semibold transition-all duration-500 cursor-pointer relative overflow-hidden;
+  }
+  
+  body.dark .theme-toggle {
+    background: transparent;
+    color: var(--color-aura-accent);
+  }
+  
+  body.light .theme-toggle {
+    background: transparent;
+    color: var(--color-aura-accent);
+  }
+  
+  .theme-toggle::before {
+    content: '';
+    @apply absolute top-0 left-0 w-full h-full bg-aura-accent transform -translate-x-full transition-transform duration-500 ease-out -z-10;
+  }
+  
+  .theme-toggle:hover::before {
+    @apply transform translate-x-0;
+  }
+  
+  .theme-toggle:hover {
+    @apply scale-105;
+  }
+  
+  body.dark .theme-toggle:hover {
+    @apply text-black;
+  }
+  
+  body.light .theme-toggle:hover {
+    @apply text-white;
+  }
+  
+  /* Premium Input Styles */
+  .input-premium {
+    @apply w-full p-4 transition-all duration-300 font-outfit text-sm outline-none rounded-lg;
+  }
+  
+  body.dark .input-premium {
+    background-color: var(--color-aura-surface-elevated-dark);
+    border: 1px solid var(--color-aura-border-dark);
+    color: var(--color-aura-text-dark);
+  }
+  
+  body.light .input-premium {
+    background-color: var(--color-aura-surface-elevated-light);
+    border: 1px solid var(--color-aura-border-light);
+    color: var(--color-aura-text-light);
+  }
+  
+  .input-premium:focus {
+    @apply border-aura-accent shadow-lg;
+  }
+  
+  body.dark .input-premium:focus {
+    box-shadow: 0 0 0 3px var(--color-aura-accent-glow);
+  }
+  
+  body.light .input-premium:focus {
+    box-shadow: 0 0 0 3px var(--color-aura-accent-glow);
+  }
+  
+  /* Scroll Reveal Animation */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  
+  .revealed {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Premium Glass Effect */
+  .glass-effect {
+    backdrop-filter: blur(10px);
+  }
+  
+  body.dark .glass-effect {
+    background: rgba(5, 5, 5, 0.8);
+    border: 1px solid var(--color-aura-border-light-dark);
+  }
+  
+  body.light .glass-effect {
+    background: rgba(248, 246, 242, 0.8);
+    border: 1px solid var(--color-aura-border-light);
+  }
+  
+  /* Chat Styles */
+  .chat-message-bot {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(212, 175, 55, 0.05) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  
+  body.light .chat-message-bot {
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.03) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  
+  .chat-message-user {
+    background: linear-gradient(135deg, var(--color-aura-accent) 0%, var(--color-aura-accent-light) 100%);
+  }
+  
+  body.dark .chat-message-user {
+    color: #050505;
+  }
+  
+  body.light .chat-message-user {
+    color: #1a1a1a;
+  }
+  
+  /* Loading Animation */
+  @keyframes shimmer {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(100%);
+    }
+  }
+  
+  .shimmer {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shimmer 2s infinite;
+  }
+}
+
+/* Premium Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  0%, 100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.animate-glow {
+  animation: glow 2s ease-in-out infinite;
+}
+/* Smooth Theme Transition */
+.theme-transition {
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              color 0.4s cubic-bezier(0.4, 0, 0.2, 1),
+              box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Premium Gradient Text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-aura-accent) 0%, var(--color-aura-accent-light) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Hover Lift Effect */
+.hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.2);
+}
+
+/* Premium Card Border Glow */
+.glow-border {
+  position: relative;
+}
+
+.glow-border::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(135deg, var(--color-aura-accent), transparent, var(--color-aura-accent));
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.glow-border:hover::before {
+  opacity: 1;
+}
+/* Add to your existing CSS */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ensure elements are visible if JavaScript fails */
+.no-js [data-reveal] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Fix for search bar and filters visibility */
+.search-filter-bar,
+.filter-group,
+.search-wrap {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+/* Ensure category buttons are always visible */
+.filter-btn {
+  display: inline-block !important;
+  visibility: visible !important;
+}
+/* Add this to your index.css */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Ensure elements are never hidden completely */
+[data-reveal]:not(.revealed) {
+  opacity: 0 !important;
+  visibility: visible !important;
+}
+
+/* Make sure search bar and filters are always visible */
+.search-filter-bar,
+.filter-group,
+.search-wrap,
+.filter-btn {
+  visibility: visible !important;
+  display: flex !important;
+}
+
+/* Fallback for any hidden elements */
+* {
+  visibility: visible !important;
+}
+
+/* But don't override opacity for reveal elements */
+[data-reveal] {
+  visibility: visible !important;
+}
+/* Add this to your existing CSS - Same effect as bag button */
+.group-hover\:translate-x-0 {
+  transform: translateX(0);
+}
+
+.group:hover .group-hover\:translate-x-0 {
+  transform: translateX(0);
+}
+
+/* Button slide effect - Same as bag button */
+.btn-slide-effect {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  z-index: 1;
+}
+
+.btn-slide-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: var(--color-aura-accent);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: -1;
+}
+
+.btn-slide-effect:hover::before {
+  width: 100%;
+}
+
+.btn-slide-effect:hover {
+  transform: translateY(-2px);
+}
+
+body.dark .btn-slide-effect:hover {
+  color: #050505;
+}
+
+body.light .btn-slide-effect:hover {
+  color: #ffffff;
+}
